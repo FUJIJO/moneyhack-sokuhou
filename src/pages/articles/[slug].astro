@@ -1,0 +1,49 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { AUTHOR, SITE_NAME, SITE_URL, articlePath, formatDate, getArticles, getDateIso, getDescription, getSlug, getTitle } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((entry) => ({ params: { slug: getSlug(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const iso = getDateIso(entry);
+const title = getTitle(entry);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: getDescription(entry),
+    inLanguage: "ja",
+    datePublished: iso,
+    dateModified: iso,
+    mainEntityOfPage: new URL(articlePath(entry), SITE_URL).href,
+    author: { "@type": "Person", name: AUTHOR },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL + "/" },
+      { "@type": "ListItem", position: 2, name: "記事一覧", item: SITE_URL + "/articles/" },
+      { "@type": "ListItem", position: 3, name: title, item: new URL(articlePath(entry), SITE_URL).href },
+    ],
+  },
+];
+---
+<BaseLayout title={title} description={getDescription(entry)} type="article" publishedTime={iso} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a></nav>
+  <article class="post">
+    <header class="post-head">
+      <h1>{title}</h1>
+      <p class="meta"><time datetime={iso}>{formatDate(iso)}</time>　執筆：{AUTHOR}</p>
+    </header>
+    <p class="pr-banner">この記事にはアフィリエイト広告（PR）が含まれます。<a href="/disclosure/">広告表示・免責事項</a></p>
+    <div class="prose"><Content /></div>
+  </article>
+  <p class="center"><a href="/articles/">← 記事一覧へ戻る</a></p>
+</BaseLayout>
