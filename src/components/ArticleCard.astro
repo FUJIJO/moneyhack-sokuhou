@@ -1,0 +1,11 @@
+---
+import { articlePath, formatDate, getDateIso, getDescription, getTitle, type Article } from "../lib/site";
+const { entry } = Astro.props as { entry: Article };
+const iso = getDateIso(entry);
+---
+<article class="card">
+  <p class="meta"><time datetime={iso}>{formatDate(iso)}</time></p>
+  <h3><a href={articlePath(entry)}>{getTitle(entry)}</a></h3>
+  <p class="desc">{getDescription(entry)}</p>
+  <a class="more" href={articlePath(entry)}>続きを読む →</a>
+</article>
