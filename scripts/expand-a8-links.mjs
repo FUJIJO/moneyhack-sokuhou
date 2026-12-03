@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+/**
+ * Replace [A8_LINK:Name] placeholders.
+ * - Partnered A8 programs (registered to マネーハック速報) -> sponsored affiliate link (+ pixel).
+ * - Official-only entries -> plain link, no sponsored/affiliate labelling.
+ * - Anything unknown -> plain text (never a fake affiliate link).
+ * Safe to run repeatedly.
+ */
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const XSERVER_HREF = "https://px.a8.net/svt/ejp?a8mat=4B880V+9SGMWI+CO4+609HU";
+const XSERVER_PIXEL = "https://www14.a8.net/0.gif?a8mat=4B880V+9SGMWI+CO4+609HU";
+
+const CATALOG = {
+  "value ai writer": { href: "https://www.value-domain.com/value-aiwriter/", official: true },
+  catchy: { href: "https://lp.ai-copywriter.jp/", official: true },
+  "エックスサーバー": { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
+  xserver: { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
+};
+
+const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
+const esc = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+export function expandA8Links(markdown) {
+  return markdown.replace(PATTERN, (_, raw) => {
+    const name = String(raw).trim();
+    const entry = CATALOG[name.toLowerCase()];
+    if (!entry) return esc(name); // unknown: plain text
+    const label = esc(name);
+    if (entry.official) return `<a href="${entry.href}" rel="noopener" target="_blank">${label}</a>`;
+    const a = `<a href="${entry.href}" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">${label}</a>`;
+    return entry.pixel ? `${a}<img border="0" width="1" height="1" src="${entry.pixel}" alt="">` : a;
+  });
+}
+
+/** Remove the trailing editor-memo block, the duplicate H1 and the leading PR line (the layout adds both). */
+export function cleanArticle(markdown) {
+  let out = markdown;
+  const memo = out.search(/<!--\s*編集メモ/);
+  if (memo !== -1) out = out.slice(0, memo).trimEnd() + "\n";
+  const fm = out.match(/^---\n[\s\S]*?\n---\n/);
+  if (fm) {
+    let body = out.slice(fm[0].length);
+    body = body.replace(/^\s*※本記事には[^\n]*\n/, "\n");
+    body = body.replace(/^\s*# [^\n]*\n/, "\n");
+    out = fm[0] + body.replace(/^\s+/, "\n");
+  }
+  return out;
+}
+
+async function main() {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const targetDir = process.argv[2] ?? path.resolve(here, "../src/content/articles");
+  let changed = 0;
+  for (const file of await fs.readdir(targetDir).catch(() => [])) {
+    if (!/\.(md|mdx)$/i.test(file)) continue;
+    const full = path.join(targetDir, file);
+    const original = await fs.readFile(full, "utf8");
+    const next = expandA8Links(original);
+    if (next !== original) { await fs.writeFile(full, next); changed++; console.log(`expanded A8 placeholders in ${file}`); }
+  }
+  console.log(`A8 link expansion complete (${changed} file(s) updated)`);
+}
+
+const isDirect = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirect) await main();
