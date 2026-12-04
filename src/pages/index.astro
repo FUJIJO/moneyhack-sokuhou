@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { getArticles, SITE_NAME, SITE_URL } from "../lib/site";
+import { CATEGORIES, categoryPath, getArticles, SITE_NAME, SITE_URL } from "../lib/site";
 const articles = await getArticles();
 const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "ja" };
 ---
@@ -9,14 +9,17 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
   <section class="hero">
     <p class="eyebrow">ズボラパパのマネーハック術</p>
     <h1>忙しいパパのための、<br />続けられるお金の習慣。</h1>
-    <p class="lead">投資・節約・副業を、むずかしい言葉を減らして整理するブログです。数字や条件は公式ページで確認し、確認した日付つきで書いています。</p>
+    <p class="lead">投資・節約・副業に加え、クレジットカードや転職の話も、むずかしい言葉を減らして整理するブログです。数字や条件は公式ページで確認し、確認した日付つきで書いています。</p>
     <p><a class="btn" href="/articles/">記事を読む</a></p>
   </section>
 
   <section class="topics" aria-label="扱うテーマ">
-    <div class="topic"><h2>投資</h2><p>長く続けやすい、手間の少ない考え方。</p></div>
-    <div class="topic"><h2>節約</h2><p>固定費や仕組みを一度見直して、あとはほったらかし。</p></div>
-    <div class="topic"><h2>副業</h2><p>家庭の時間を削らずに、小さく始める方法。</p></div>
+    {CATEGORIES.map((c) => (
+      <a class="topic" href={categoryPath(c.value)}>
+        <h2>{c.navLabel}</h2>
+        <p>{c.teaser}</p>
+      </a>
+    ))}
   </section>
 
   <section>
@@ -28,6 +31,6 @@ const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SIT
   </section>
 
   <aside class="notice">
-    <p>当サイトの情報は投資・購入の勧誘ではありません。最終的な判断はご自身で、公式情報を確認のうえ行ってください。<a href="/disclosure/">広告表示・免責事項</a></p>
+    <p>当サイトの情報は投資・購入の助誘ではありません。最終的な判断はご自身で、公式情報を確認のうえ行ってください。<a href="/disclosure/">広告表示・免責事項</a></p>
   </aside>
 </BaseLayout>

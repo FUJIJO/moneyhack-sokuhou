@@ -1,9 +1,12 @@
 ---
-import { SITE_NAME } from "../lib/site";
+import { CATEGORIES, SITE_NAME, categoryPath } from "../lib/site";
 ---
 <footer class="site-footer">
   <div class="wrap">
     <p class="pr-note">当サイトにはアフィリエイト広告（PR）が含まれます。詳しくは<a href="/disclosure/">広告表示・免責事項</a>をご覧ください。</p>
+    <nav aria-label="カテゴリ" class="footer-nav">
+      {CATEGORIES.map((c) => <a href={categoryPath(c.value)}>{c.navLabel}</a>)}
+    </nav>
     <nav aria-label="フッターメニュー" class="footer-nav">
       <a href="/">ホーム</a>
       <a href="/articles/">記事一覧</a>

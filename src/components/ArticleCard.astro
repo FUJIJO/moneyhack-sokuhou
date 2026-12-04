@@ -1,10 +1,14 @@
 ---
-import { articlePath, formatDate, getDateIso, getDescription, getTitle, type Article } from "../lib/site";
+import { articlePath, categoryPath, formatDate, getCategory, getCategoryMeta, getDateIso, getDescription, getTitle, type Article } from "../lib/site";
 const { entry } = Astro.props as { entry: Article };
 const iso = getDateIso(entry);
+const cat = getCategoryMeta(getCategory(entry));
 ---
 <article class="card">
-  <p class="meta"><time datetime={iso}>{formatDate(iso)}</time></p>
+  <p class="meta">
+    <a class="cat-badge" href={categoryPath(cat.value)}>{cat.label}</a>
+    <time datetime={iso}>{formatDate(iso)}</time>
+  </p>
   <h3><a href={articlePath(entry)}>{getTitle(entry)}</a></h3>
   <p class="desc">{getDescription(entry)}</p>
   <a class="more" href={articlePath(entry)}>続きを読む →</a>

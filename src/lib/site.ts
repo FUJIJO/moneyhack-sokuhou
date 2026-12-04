@@ -9,6 +9,63 @@ export const AUTHOR = "たける";
 
 export type Article = CollectionEntry<"articles">;
 
+export const CATEGORIES = [
+  {
+    value: "investing",
+    label: "投資・資産運用",
+    navLabel: "投資",
+    teaser: "長く続けやすい、手間の少ない考え方。",
+    description: "長く続けやすい投資・資産運用の考え方を、忙しい人向けに整理します。",
+  },
+  {
+    value: "saving",
+    label: "節約・固定費",
+    navLabel: "節約",
+    teaser: "固定費や仕組みを一度見直して、あとはほったらかし。",
+    description: "固定費や日常の支出を、一度見直してあとはほったらかしにできる形でまとめます。",
+  },
+  {
+    value: "side-job",
+    label: "副業",
+    navLabel: "副業",
+    teaser: "家庭の時間を削らずに、小さく始める方法。",
+    description: "家庭の時間を削らずに、小さく始める副業の方法を紹介します。",
+  },
+  {
+    value: "credit-card",
+    label: "クレジットカード・ポイ活",
+    navLabel: "クレカ・ポイ活",
+    teaser: "ポイントや年会費を確認して、得する使い方を整理。",
+    description: "クレジットカードやポイント活用を、手数料や条件を確認しながら整理します。",
+  },
+  {
+    value: "career",
+    label: "転職・キャリア",
+    navLabel: "転職",
+    teaser: "転職や在宅ワークを、現実的な目線で考える。",
+    description: "転職や在宅ワークなど、キャリアの選択肢を現実的な目線でまとめます。",
+  },
+] as const;
+
+export type CategoryValue = (typeof CATEGORIES)[number]["value"];
+export const DEFAULT_CATEGORY: CategoryValue = "investing";
+
+const CATEGORY_VALUES = new Set<string>(CATEGORIES.map((c) => c.value));
+
+export function isCategoryValue(value: unknown): value is CategoryValue {
+  return typeof value === "string" && CATEGORY_VALUES.has(value);
+}
+
+export function getCategory(entry: Article): CategoryValue {
+  return isCategoryValue(entry.data.category) ? entry.data.category : DEFAULT_CATEGORY;
+}
+
+export function getCategoryMeta(value: CategoryValue) {
+  return CATEGORIES.find((c) => c.value === value)!;
+}
+
+export const categoryPath = (value: CategoryValue) => `/category/${value}/`;
+
 function fileBase(entry: Article): string {
   const p = (entry.filePath || entry.id).replace(/\\/g, "/").split("/").pop() ?? entry.id;
   return p.replace(/\.(md|mdx)$/i, "");
@@ -42,4 +99,9 @@ export function formatDate(iso?: string): string {
 export async function getArticles(): Promise<Article[]> {
   const all = await getCollection("articles");
   return all.sort((a, b) => (getDateIso(b) ?? "").localeCompare(getDateIso(a) ?? ""));
+}
+
+export async function getArticlesByCategory(value: CategoryValue): Promise<Article[]> {
+  const all = await getArticles();
+  return all.filter((e) => getCategory(e) === value);
 }

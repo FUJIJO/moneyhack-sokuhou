@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { AUTHOR, SITE_NAME, SITE_URL, articlePath, formatDate, getArticles, getDateIso, getDescription, getSlug, getTitle } from "../../lib/site";
+import { AUTHOR, SITE_NAME, SITE_URL, articlePath, categoryPath, formatDate, getArticles, getCategory, getCategoryMeta, getDateIso, getDescription, getSlug, getTitle } from "../../lib/site";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -11,6 +11,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const iso = getDateIso(entry);
 const title = getTitle(entry);
+const cat = getCategoryMeta(getCategory(entry));
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -30,20 +31,21 @@ const jsonLd = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL + "/" },
       { "@type": "ListItem", position: 2, name: "記事一覧", item: SITE_URL + "/articles/" },
-      { "@type": "ListItem", position: 3, name: title, item: new URL(articlePath(entry), SITE_URL).href },
+      { "@type": "ListItem", position: 3, name: cat.label, item: SITE_URL + categoryPath(cat.value) },
+      { "@type": "ListItem", position: 4, name: title, item: new URL(articlePath(entry), SITE_URL).href },
     ],
   },
 ];
 ---
 <BaseLayout title={title} description={getDescription(entry)} type="article" publishedTime={iso} jsonLd={jsonLd}>
-  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a></nav>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a> › <a href={categoryPath(cat.value)}>{cat.label}</a></nav>
   <article class="post">
     <header class="post-head">
       <h1>{title}</h1>
-      <p class="meta"><time datetime={iso}>{formatDate(iso)}</time>　執筆：{AUTHOR}</p>
+      <p class="meta"><a class="cat-badge" href={categoryPath(cat.value)}>{cat.label}</a><time datetime={iso}>{formatDate(iso)}</time>　執筆：{AUTHOR}</p>
     </header>
     <p class="pr-banner">この記事にはアフィリエイト広告（PR）が含まれます。<a href="/disclosure/">広告表示・免責事項</a></p>
     <div class="prose"><Content /></div>
   </article>
-  <p class="center"><a href="/articles/">← 記事一覧へ戻る</a></p>
+  <p class="center"><a href={categoryPath(cat.value)}>← {cat.label}の記事一覧</a>　<a href="/articles/">記事一覧へ戻る</a></p>
 </BaseLayout>

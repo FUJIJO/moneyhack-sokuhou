@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { CATEGORIES, SITE_URL, categoryPath, getArticlesByCategory, getCategoryMeta, type CategoryValue } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.value }, props: { category: c.value as CategoryValue } }));
+}
+
+const { category } = Astro.props;
+const meta = getCategoryMeta(category);
+const articles = await getArticlesByCategory(category);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: meta.label,
+    description: meta.description,
+    url: SITE_URL + categoryPath(category),
+    inLanguage: "ja",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL + "/" },
+      { "@type": "ListItem", position: 2, name: meta.label, item: SITE_URL + categoryPath(category) },
+    ],
+  },
+];
+---
+<BaseLayout title={meta.label} description={meta.description} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › {meta.label}</nav>
+  <h1 class="page-title">{meta.label}</h1>
+  <p class="page-lead">{meta.description}</p>
+  {articles.length === 0 ? <p>このカテゴリの記事は準備中です。</p> : (
+    <div class="grid">{articles.map((e) => <ArticleCard entry={e} />)}</div>
+  )}
+</BaseLayout>

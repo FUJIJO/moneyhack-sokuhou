@@ -1,5 +1,6 @@
 ---
-import { SITE_NAME } from "../lib/site";
+import { CATEGORIES, SITE_NAME, categoryPath } from "../lib/site";
+const path = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -7,6 +8,13 @@ import { SITE_NAME } from "../lib/site";
     <nav aria-label="メインメニュー">
       <a href="/articles/">記事一覧</a>
       <a href="/about/">サイトについて</a>
+    </nav>
+  </div>
+  <div class="cat-nav-row">
+    <nav class="wrap cat-nav" aria-label="カテゴリ">
+      {CATEGORIES.map((c) => (
+        <a href={categoryPath(c.value)} aria-current={path === categoryPath(c.value) ? "page" : undefined}>{c.navLabel}</a>
+      ))}
     </nav>
   </div>
 </header>

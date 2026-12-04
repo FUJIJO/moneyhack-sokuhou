@@ -4,7 +4,7 @@ import ArticleCard from "../../components/ArticleCard.astro";
 import { getArticles } from "../../lib/site";
 const articles = await getArticles();
 ---
-<BaseLayout title="記事一覧" description="マネーハック速報の記事一覧です。投資・節約・副業のお金の話を新しい順に掲載しています。">
+<BaseLayout title="記事一覧" description="マネーハック速報の記事一覧です。投資・節約・副業・クレジットカード・転職のお金の話を新しい順に掲載しています。">
   <h1 class="page-title">記事一覧</h1>
   {articles.length === 0 ? <p>記事は準備中です。</p> : (
     <div class="grid">{articles.map((e) => <ArticleCard entry={e} />)}</div>

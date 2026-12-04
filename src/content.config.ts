@@ -18,6 +18,7 @@ const articles = defineCollection({
       pubDate: z.coerce.date().optional(),
       tags: z.array(z.string()).optional(),
       author: z.string().optional(),
+      category: z.enum(["investing", "saving", "side-job", "credit-card", "career"]).optional(),
     })
     .passthrough(),
 });
