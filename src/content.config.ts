@@ -16,6 +16,7 @@ const articles = defineCollection({
       slug: z.string().optional(),
       date: z.coerce.date().optional(),
       pubDate: z.coerce.date().optional(),
+      updated: z.coerce.date().optional(),
       tags: z.array(z.string()).optional(),
       author: z.string().optional(),
       category: z.enum(["investing", "saving", "side-job", "credit-card", "career"]).optional(),
