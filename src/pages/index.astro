@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import { CATEGORIES, categoryPath, getArticles, SITE_NAME, SITE_URL } from "../lib/site";
+import { CATEGORIES, categoryPath, getArticles } from "../lib/site";
+import { homeJsonLd } from "../lib/seo";
 const articles = await getArticles();
-const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "ja" };
+const jsonLd = homeJsonLd();
 ---
 <BaseLayout jsonLd={jsonLd}>
   <section class="hero">
