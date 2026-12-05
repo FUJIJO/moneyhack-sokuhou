@@ -1,0 +1,22 @@
+---
+import { AUTHOR_PROFILE, PLACEHOLDER_LABEL } from "../data/author";
+const p = AUTHOR_PROFILE;
+---
+<aside class="author-box" aria-labelledby="author-box-title">
+  <div class="author-avatar" aria-hidden="true">{p.shortName.slice(0, 1)}</div>
+  <div class="author-body">
+    <p class="author-label">この記事を書いた人</p>
+    <p class="author-name" id="author-box-title"><a href="/about/">{p.name}</a></p>
+    <div class={p.bioIsPlaceholder ? "author-bio is-placeholder" : "author-bio"}>
+      {p.bioIsPlaceholder && <span class="placeholder-tag">{PLACEHOLDER_LABEL}</span>}
+      {p.bio.map((para) => <p>{para}</p>)}
+    </div>
+    <ul class="author-links">
+      <li><a href={p.x.url} rel="me noopener" target="_blank">X @{p.x.handle}</a></li>
+      {p.youtube.map((ch) => (
+        <li>{ch.url ? <a href={ch.url} rel="me noopener" target="_blank">YouTube「{ch.name}」</a> : <span>YouTube「{ch.name}」</span>}</li>
+      ))}
+      <li><a href="/about/">運営者情報・編集方針</a></li>
+    </ul>
+  </div>
+</aside>
