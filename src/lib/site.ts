@@ -90,6 +90,21 @@ export function getDateIso(e: Article): string | undefined {
   return d ? d.toISOString().slice(0, 10) : undefined;
 }
 
+/** Frontmatter `updated` (YYYY-MM-DD), if the article has one. */
+export function getUpdatedIso(e: Article): string | undefined {
+  const u = e.data.updated as Date | undefined;
+  if (!u || Number.isNaN(u.getTime())) return undefined;
+  return u.toISOString().slice(0, 10);
+}
+
+/** Date used for dateModified: `updated` if present, else the publish date. */
+export const getModifiedIso = (e: Article) => getUpdatedIso(e) ?? getDateIso(e);
+
+export const articleOgPath = (e: Article) => `/og/${getSlug(e)}.png`;
+export const DEFAULT_OG_PATH = "/og/default.png";
+export const LOGO_PATH = "/og/logo.png";
+export const TWITTER_SITE = "@takeru_invest";
+
 export function formatDate(iso?: string): string {
   if (!iso) return "";
   const [y, m, d] = iso.split("-").map(Number);
