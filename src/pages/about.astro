@@ -1,21 +1,58 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { AUTHOR_PROFILE, PLACEHOLDER_LABEL } from "../data/author";
+import { aboutJsonLd } from "../lib/seo";
+import { SITE_NAME } from "../lib/site";
+const p = AUTHOR_PROFILE;
 ---
-<BaseLayout title="サイトについて" description="マネーハック速報の運営方針と運営者についてのページです。">
-  <h1 class="page-title">サイトについて</h1>
+<BaseLayout title="運営者情報・編集方針" description="マネーハック速報の運営者（たける｜ズボラパパのマネーハック術）、編集方針、広告（PR）の考え方、お問い合わせ先をまとめたページです。" jsonLd={aboutJsonLd()}>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › 運営者情報・編集方針</nav>
+  <h1 class="page-title">運営者情報・編集方針</h1>
   <div class="prose">
     <h2>どんなブログか</h2>
-    <p>「マネーハック速報」は、ズボラパパのマネーハック術として、投資・節約・副業のお金の話を、忙しい人でも続けられる形で整理するブログです。</p>
-    <h2>記事を書くときのルール</h2>
-    <ul>
-      <li>料金や条件は、公式ページで確認した内容を、確認した日付つきで書きます。</li>
-      <li>実際に使っていないサービスの体験談は書きません。</li>
-      <li>「必ず儲かる」「誰でも稼げる」といった断定はしません。</li>
-      <li>アフィリエイト広告を含む記事には、PR表記を入れます。</li>
-    </ul>
+    <p>「{SITE_NAME}」は、投資・節約・副業・クレジットカード・転職など、お金まわりの話を、忙しいパパでも続けられる形で整理するブログです。むずかしい言葉を減らし、数字や条件は公式の情報で確認してから書いています。</p>
+
     <h2>運営者</h2>
-    <p>運営者：たける（ズボラパパのマネーハック術）</p>
-    <p>お問い合わせ窓口は準備中です。</p>
+    <div class="about-profile">
+      <div class="author-avatar" aria-hidden="true">{p.shortName.slice(0, 1)}</div>
+      <div class={p.bioIsPlaceholder ? "author-bio is-placeholder" : "author-bio"}>
+        {p.bioIsPlaceholder && <span class="placeholder-tag">{PLACEHOLDER_LABEL}</span>}
+        <p><strong>{p.name}</strong>（{p.role}）</p>
+        {p.bio.map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+    <h3>SNS・チャンネル</h3>
+    <ul>
+      <li>X：<a href={p.x.url} rel="me noopener" target="_blank">@{p.x.handle}</a></li>
+      {p.youtube.map((ch) => (
+        <li>YouTube：{ch.url ? <a href={ch.url} rel="me noopener" target="_blank">{ch.name}</a> : <span>{ch.name}</span>}</li>
+      ))}
+    </ul>
+
+    <h2>編集方針</h2>
+    <h3>情報の確認と確認日</h3>
+    <ul>
+      <li>料金・制度・条件などの数字は、公式サイトや省庁・公的機関などの一次情報で確認してから書きます。</li>
+      <li>記事内に「確認した日付」を書き、その日時点の情報であることを明示します。内容に更新があった記事には「最終更新日」を表示します。</li>
+      <li>実際に使っていないサービスの体験談は書きません。</li>
+      <li>誤りに気づいた場合は、確認のうえ速やかに修正します。</li>
+    </ul>
+    <h3>断定しない書き方</h3>
+    <ul>
+      <li>「必ず儲かる」「誰でも稼げる」「元本保証」といった、収益や結果を保証する表現はしません。</li>
+      <li>投資や契約の最終判断は、読者ご自身で、公式情報を確認のうえ行ってください。</li>
+    </ul>
+    <h3>広告（PR）とアフィリエイトリンクの選び方</h3>
+    <ul>
+      <li>アフィリエイト広告を含む記事には、冒頭にPR表記を入れます。広告リンクには <code>rel="sponsored"</code> を付けています。</li>
+      <li>アフィリエイトリンクは、記事のテーマに合い、公式情報で内容を確認できるサービスのうち、提携が承認されたものだけに付けます。報酬が高いかどうかで、紹介の順番や評価を変えません。</li>
+      <li>提携していないサービスは、アフィリエイトではない公式サイトへの通常リンクで紹介します。</li>
+      <li>詳しくは<a href="/disclosure/">広告表示・免責事項</a>をご覧ください。</li>
+    </ul>
+
+    <h2>お問い合わせ</h2>
+    <p>記事の誤りのご指摘やご連絡は、<a href={p.contact.url} rel="noopener" target="_blank">{p.contact.label}</a>からお願いします（<a href={p.x.url} rel="me noopener" target="_blank">@{p.x.handle}</a>）。個別の投資・契約のご相談にはお答えできません。</p>
+
     <h2>関連ページ</h2>
     <ul>
       <li><a href="/privacy/">プライバシーポリシー</a></li>
