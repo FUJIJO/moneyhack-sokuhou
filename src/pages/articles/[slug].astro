@@ -1,7 +1,8 @@
 ---
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { AUTHOR, SITE_NAME, SITE_URL, articlePath, categoryPath, formatDate, getArticles, getCategory, getCategoryMeta, getDateIso, getDescription, getSlug, getTitle } from "../../lib/site";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { AUTHOR, SITE_NAME, SITE_URL, articlePath, categoryPath, formatDate, getArticles, getCategory, getCategoryMeta, getDateIso, getDescription, getSlug, getTitle, latestArticles, relatedArticles } from "../../lib/site";
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -12,6 +13,9 @@ const { Content } = await render(entry);
 const iso = getDateIso(entry);
 const title = getTitle(entry);
 const cat = getCategoryMeta(getCategory(entry));
+const articles = await getArticles();
+const related = relatedArticles(entry, articles, 4);
+const latest = latestArticles(entry, articles, 4);
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -38,7 +42,7 @@ const jsonLd = [
 ];
 ---
 <BaseLayout title={title} description={getDescription(entry)} type="article" publishedTime={iso} jsonLd={jsonLd}>
-  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a> › <a href={categoryPath(cat.value)}>{cat.label}</a></nav>
+  <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a> › <a href={categoryPath(cat.value)}>{cat.label}</a> › {title}</nav>
   <article class="post">
     <header class="post-head">
       <h1>{title}</h1>
@@ -47,5 +51,17 @@ const jsonLd = [
     <p class="pr-banner">この記事にはアフィリエイト広告（PR）が含まれます。<a href="/disclosure/">広告表示・免責事項</a></p>
     <div class="prose"><Content /></div>
   </article>
+  {related.length > 0 && (
+    <section class="more-articles" aria-labelledby="related-heading">
+      <h2 class="section-title" id="related-heading">関連記事</h2>
+      <div class="grid">{related.map((item) => <ArticleCard entry={item} />)}</div>
+    </section>
+  )}
+  {latest.length > 0 && (
+    <section class="more-articles" aria-labelledby="latest-heading">
+      <h2 class="section-title" id="latest-heading">新着記事</h2>
+      <div class="grid">{latest.map((item) => <ArticleCard entry={item} />)}</div>
+    </section>
+  )}
   <p class="center"><a href={categoryPath(cat.value)}>← {cat.label}の記事一覧</a>　<a href="/articles/">記事一覧へ戻る</a></p>
 </BaseLayout>

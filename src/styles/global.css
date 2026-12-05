@@ -86,3 +86,6 @@ a.topic:hover { border-color: var(--green); }
   body { font-size: 15.5px; }
   .hero { padding: 26px 18px; }
 }
+
+.more-articles { margin-top: 36px; }
+.more-articles .section-title { margin-top: 0; }

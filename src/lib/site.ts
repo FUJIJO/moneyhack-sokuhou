@@ -105,3 +105,20 @@ export async function getArticlesByCategory(value: CategoryValue): Promise<Artic
   const all = await getArticles();
   return all.filter((e) => getCategory(e) === value);
 }
+
+/** Same category first, then other articles by date. Excludes the current article. */
+export function relatedArticles(current: Article, all: Article[], limit = 4): Article[] {
+  const slug = getSlug(current);
+  const category = getCategory(current);
+  const others = all.filter((entry) => getSlug(entry) !== slug);
+  const same = others.filter((entry) => getCategory(entry) === category);
+  const rest = others.filter((entry) => getCategory(entry) !== category);
+  return [...same, ...rest].slice(0, limit);
+}
+
+/** Newest articles, excluding the current one. */
+export function latestArticles(current: Article, all: Article[], limit = 4): Article[] {
+  const slug = getSlug(current);
+  return all.filter((entry) => getSlug(entry) !== slug).slice(0, limit);
+}
+
