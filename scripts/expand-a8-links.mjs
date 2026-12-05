@@ -9,6 +9,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { rewriteInternalLinksInDir } from "./rewrite-internal-links.mjs";
 
 const XSERVER_HREF = "https://px.a8.net/svt/ejp?a8mat=4B880V+9SGMWI+CO4+609HU";
 const XSERVER_PIXEL = "https://www14.a8.net/0.gif?a8mat=4B880V+9SGMWI+CO4+609HU";
@@ -62,6 +63,7 @@ async function main() {
     if (next !== original) { await fs.writeFile(full, next); changed++; console.log(`expanded A8 placeholders in ${file}`); }
   }
   console.log(`A8 link expansion complete (${changed} file(s) updated)`);
+  await rewriteInternalLinksInDir(targetDir);
 }
 
 const isDirect = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

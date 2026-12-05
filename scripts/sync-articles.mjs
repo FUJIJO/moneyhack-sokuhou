@@ -8,6 +8,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanArticle, expandA8Links } from "./expand-a8-links.mjs";
+import { rewriteInternalLinksInDir } from "./rewrite-internal-links.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.resolve(process.argv[2] ?? process.env.ARTICLE_SRC ?? path.join(here, "../raw-articles"));
@@ -21,4 +22,5 @@ for (const file of await fs.readdir(src)) {
   n++;
   console.log("synced", file);
 }
+await rewriteInternalLinksInDir(dest);
 console.log(`${n} article(s) synced from ${src}`);
