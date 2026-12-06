@@ -11,3 +11,7 @@ dist/
 .idea/
 raw-articles/*
 !raw-articles/.gitkeep
+
+# generated from illustrations-b64/ by scripts/decode-illustrations.mjs
+public/images/illustrations/
+src/data/illustration-alt/
