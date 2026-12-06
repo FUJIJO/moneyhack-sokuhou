@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/decode-illustrations.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/decode-illustrations.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "sync-articles": "node scripts/sync-articles.mjs"

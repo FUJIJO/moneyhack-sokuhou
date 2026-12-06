@@ -30,6 +30,7 @@ const jsonLd = articleJsonLd(entry, cat);
       <p class="meta"><a class="cat-badge" href={categoryPath(cat.value)}>{cat.label}</a><time datetime={iso}>{formatDate(iso)}</time>{updatedIso && <span class="updated">最終更新日：<time datetime={updatedIso}>{formatDate(updatedIso)}</time></span>}<span class="byline">執筆：<a href="/about/">{AUTHOR_PROFILE.name}</a></span></p>
     </header>
     <p class="pr-banner">この記事にはアフィリエイト広告（PR）が含まれます。<a href="/disclosure/">広告表示・免責事項</a></p>
+    <img class="article-hero" src={articleOgPath(entry)} alt={title} width="1200" height="630" loading="eager" decoding="async" fetchpriority="high" />
     <div class="prose"><Content /></div>
   </article>
   <AuthorBox />
