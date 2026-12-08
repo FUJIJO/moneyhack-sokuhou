@@ -19,6 +19,11 @@ const CATALOG = {
   catchy: { href: "https://lp.ai-copywriter.jp/", official: true },
   "エックスサーバー": { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
   xserver: { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
+  "ワラウ": { href: "https://px.a8.net/svt/ejp?a8mat=4BIINT+A079RM+3ZZC+HV7V6", pixel: "https://www15.a8.net/0.gif?a8mat=4BIINT+A079RM+3ZZC+HV7V6" },
+  "マクロミル": { href: "https://px.a8.net/svt/ejp?a8mat=4B1QDT+DN6MUQ+2WL0+COBGY", pixel: "https://www16.a8.net/0.gif?a8mat=4B1QDT+DN6MUQ+2WL0+COBGY" },
+  "ファンくる": { href: "https://px.a8.net/svt/ejp?a8mat=4AV10J+1MCI2A+1ORI+15OK2A", pixel: "https://www16.a8.net/0.gif?a8mat=4AV10J+1MCI2A+1ORI+15OK2A" },
+  "ハンドメイドチャンネル": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
+  "ブログライター体験募集": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
 };
 
 const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
