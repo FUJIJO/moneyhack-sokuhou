@@ -45,3 +45,16 @@ for (const f of fs.readdirSync(srcDir)) {
   }
 }
 console.log(`decode-illustrations: ${count} illustration(s) written`);
+
+// Home header image: header-image-b64/*.b64 -> public/images/<name> (binary cannot be pushed as a GitHub text blob).
+const headerSrcDir = path.join(root, "header-image-b64");
+const headerOutDir = path.join(root, "public/images");
+if (fs.existsSync(headerSrcDir)) {
+  fs.mkdirSync(headerOutDir, { recursive: true });
+  for (const f of fs.readdirSync(headerSrcDir)) {
+    if (!f.endsWith(".b64")) continue;
+    const buf = Buffer.from(fs.readFileSync(path.join(headerSrcDir, f), "utf8").replace(/\s+/g, ""), "base64");
+    fs.writeFileSync(path.join(headerOutDir, f.replace(/\.b64$/, "")), buf);
+    console.log(`decode-illustrations: header image ${f} written (${buf.length} bytes)`);
+  }
+}

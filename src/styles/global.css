@@ -112,3 +112,13 @@ a.topic:hover { border-color: var(--green); }
 .article-hero { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; margin: 1rem 0 1.5rem; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.08); }
 .prose figure.article-illustration { margin: 1.5rem 0 2rem; padding: 0; }
 .prose figure.article-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; }
+
+/* Home hero: ズボラパパのマネーハック術 header image */
+.home-header-image {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 14px;
+  margin: 16px auto;
+}
