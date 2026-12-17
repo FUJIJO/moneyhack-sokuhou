@@ -14,7 +14,7 @@ const p = AUTHOR_PROFILE;
 
     <h2>運営者</h2>
     <div class="about-profile">
-      <div class="author-avatar" aria-hidden="true">{p.shortName.slice(0, 1)}</div>
+      <img class="author-avatar" src={p.avatar} alt={p.name} width="72" height="72" decoding="async" />
       <div class={p.bioIsPlaceholder ? "author-bio is-placeholder" : "author-bio"}>
         {p.bioIsPlaceholder && <span class="placeholder-tag">{PLACEHOLDER_LABEL}</span>}
         <p><strong>{p.name}</strong>（{p.role}）</p>

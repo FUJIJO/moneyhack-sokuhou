@@ -12,10 +12,10 @@ export const AUTHOR_PROFILE = {
   name: "たける｜ズボラパパのマネーハック術",
   shortName: "たける",
   role: "運営者・執筆者",
+  avatar: "/images/author-avatar.jpg",
   x: { handle: "takeru_invest", url: "https://x.com/takeru_invest" },
   youtube: [
-    { name: "Jogift", url: null as string | null },
-    { name: "【切り抜き】マネーハック速報", url: null as string | null },
+    { name: "【切り抜き】マネーハック速報", url: "https://www.youtube.com/channel/UCt2vbFXk_vCdMCfkoEmYzDw" },
   ],
   contact: {
     label: "X（旧Twitter）のDM",

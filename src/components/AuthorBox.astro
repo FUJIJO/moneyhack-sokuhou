@@ -3,7 +3,7 @@ import { AUTHOR_PROFILE, PLACEHOLDER_LABEL } from "../data/author";
 const p = AUTHOR_PROFILE;
 ---
 <aside class="author-box" aria-labelledby="author-box-title">
-  <div class="author-avatar" aria-hidden="true">{p.shortName.slice(0, 1)}</div>
+  <img class="author-avatar" src={p.avatar} alt={p.name} width="56" height="56" loading="lazy" decoding="async" />
   <div class="author-body">
     <p class="author-label">この記事を書いた人</p>
     <p class="author-name" id="author-box-title"><a href="/about/">{p.name}</a></p>
