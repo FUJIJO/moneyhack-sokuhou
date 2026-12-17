@@ -24,6 +24,7 @@ const CATALOG = {
   "ファンくる": { href: "https://px.a8.net/svt/ejp?a8mat=4AV10J+1MCI2A+1ORI+15OK2A", pixel: "https://www16.a8.net/0.gif?a8mat=4AV10J+1MCI2A+1ORI+15OK2A" },
   "ハンドメイドチャンネル": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
   "ブログライター体験募集": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
+  "伝え方コミュニケーション検定": { href: "https://px.a8.net/svt/ejp?a8mat=4BISVF+UD4MQ+4K7E+BX3J6", pixel: "https://www11.a8.net/0.gif?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" },
 };
 
 const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
