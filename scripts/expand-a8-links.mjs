@@ -13,6 +13,10 @@ import { rewriteInternalLinksInDir } from "./rewrite-internal-links.mjs";
 
 const XSERVER_HREF = "https://px.a8.net/svt/ejp?a8mat=4B880V+9SGMWI+CO4+609HU";
 const XSERVER_PIXEL = "https://www14.a8.net/0.gif?a8mat=4B880V+9SGMWI+CO4+609HU";
+const TSUTAEKATA_HREF = "https://px.a8.net/svt/ejp?a8mat=4BISVF+UD4MQ+4K7E+BX3J6";
+const TSUTAEKATA_PIXEL = "https://www11.a8.net/0.gif?a8mat=4BISVF+UD4MQ+4K7E+BX3J6";
+const MF_KAKUTEI_HREF = "https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6";
+const MF_KAKUTEI_PIXEL = "https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6";
 
 const CATALOG = {
   "value ai writer": { href: "https://www.value-domain.com/value-aiwriter/", official: true },
@@ -24,7 +28,11 @@ const CATALOG = {
   "ファンくる": { href: "https://px.a8.net/svt/ejp?a8mat=4AV10J+1MCI2A+1ORI+15OK2A", pixel: "https://www16.a8.net/0.gif?a8mat=4AV10J+1MCI2A+1ORI+15OK2A" },
   "ハンドメイドチャンネル": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
   "ブログライター体験募集": { href: "https://px.a8.net/svt/ejp?a8mat=4BILSV+FCIA5U+4V0U+C1TAA", pixel: "https://www17.a8.net/0.gif?a8mat=4BILSV+FCIA5U+4V0U+C1TAA" },
-  "伝え方コミュニケーション検定": { href: "https://px.a8.net/svt/ejp?a8mat=4BISVF+UD4MQ+4K7E+BX3J6", pixel: "https://www11.a8.net/0.gif?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" },
+  "伝え方コミュニケーション検定": { href: TSUTAEKATA_HREF, pixel: TSUTAEKATA_PIXEL },
+  "伝え方コミュニケーション検定・初級": { href: TSUTAEKATA_HREF, pixel: TSUTAEKATA_PIXEL },
+  "マネーフォワード クラウド確定申告": { href: MF_KAKUTEI_HREF, pixel: MF_KAKUTEI_PIXEL },
+  "マネーフォワードクラウド確定申告": { href: MF_KAKUTEI_HREF, pixel: MF_KAKUTEI_PIXEL },
+  "松井証券": { href: "https://px.a8.net/svt/ejp?a8mat=4AZJGA+CDXOVM+3XCC+686ZM", pixel: "https://www15.a8.net/0.gif?a8mat=4AZJGA+CDXOVM+3XCC+686ZM" },
 };
 
 const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
