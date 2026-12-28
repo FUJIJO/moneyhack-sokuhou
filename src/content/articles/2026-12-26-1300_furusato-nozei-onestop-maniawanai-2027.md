@@ -76,7 +76,7 @@ category: saving
 
 一方で、「副業の収入や経費の整理も一緒に確定申告しないといけない」「これを機に毎年の副業収支や控除をラクに管理したい」というパパは、会計ソフトで帳簿と申告書をまとめて作るほうが計算ミスを防げます。銀行口座やクレジットカードを連携して仕訳・確定申告書の作成まで進められるので、副業の申告も重なる方は公式ページで機能や料金プランを確認してみてください。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 ## ワンストップ特例と確定申告の違い・メリットとデメリット
 
@@ -155,6 +155,6 @@ category: saving
 
 給与所得とふるさと納税だけなら国税庁の確定申告書等作成コーナーで無料完結できますが、副業の収入や経費の計算もあわせて確定申告する予定があるパパは、早めに会計ソフトで収支をまとめておくと3月に慌てずに済みます。口座・カード連携から確定申告書作成まで一気通貫で進めたい方は、一度公式ページで使い勝手をチェックしてみてください。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 ※本記事は2026年12月26日時点の[総務省ふるさと納税ポータルサイト](https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/faq/)・[国税庁タックスアンサー](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm)等の公的情報をもとに作成した一般的な制度解説です。個別の税額計算や申告手続きの最終確認は、所轄の税務署・お住まいの自治体または税理士にご確認ください。

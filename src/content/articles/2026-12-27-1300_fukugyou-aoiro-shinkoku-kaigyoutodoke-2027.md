@@ -94,7 +94,7 @@ category: side-job
 
 帳簿づけとe-Taxを自分で続けられるか不安な人は、銀行・カード明細を取り込んで青色申告決算書まで作れる会計ソフトを使うのが近道です。マネーフォワード クラウド確定申告の公式サイトでは、青色・白色申告の書類作成と電子申告（e-Tax）に対応していること、料金プラン（2026年12月27日確認：パーソナルミニプランは年払いで月900円・税抜）、1か月の無料トライアルが案内されています。75万円控除の要件（優良な電子帳簿など）への対応状況は、申し込む前に公式ページやサポートサイトで確認してください。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 ## 開業届と青色申告承認申請書の出し方・期限
 
@@ -179,7 +179,7 @@ A. 青色申告特別控除で事業所得が減れば、所得をもとに計�
 
 「帳簿をつける・e-Taxで出す」を仕組みにしてしまえば、ズボラでも青色申告は続けられます。会計ソフトに明細を自動で取り込ませておけば、年末にレシートの山と格闘する時間も減らせます。マネーフォワード クラウド確定申告は、1か月の無料トライアルで青色申告の書類作成から電子申告までの画面を試せるので、2027年分を始める前に、自分が続けられそうか確かめてみてください。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 **あわせて読みたい**
 

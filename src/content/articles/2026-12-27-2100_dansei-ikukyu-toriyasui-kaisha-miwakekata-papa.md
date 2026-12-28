@@ -160,7 +160,7 @@ category: career
 
 とはいえ「聞きたいことを、感じよく、短く伝える」のは意外と難しいものです。面接やオファー面談で言葉選びに不安がある人は、伝え方の基礎を体系的に学べる検定を使うのも一つの手です。
 
-▶ 伝え方コミュニケーション検定・初級の公式ページを見る：<a href="https://child.j-ban.com/biginner-ab/" rel="noopener" target="_blank">伝え方コミュニケーション検定・初級</a>
+▶ 伝え方コミュニケーション検定・初級の公式ページを見る：<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">伝え方コミュニケーション検定・初級</a><img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" alt="">
 
 公式ページでは、初級の学習内容や受験方法を確認できます。面接だけでなく、入社後に上司へ育休の相談をするときの伝え方にも応用しやすい内容です。
 
@@ -213,7 +213,7 @@ A. 法律上は取れますが、労使協定で「入社1年未満の人」を�
 
 面接で感じよく質問できるか不安な人は、伝え方の基本を先に押さえておくと落ち着いて臨めます。
 
-▶ 伝え方コミュニケーション検定・初級の公式ページを見る：<a href="https://child.j-ban.com/biginner-ab/" rel="noopener" target="_blank">伝え方コミュニケーション検定・初級</a>
+▶ 伝え方コミュニケーション検定・初級の公式ページを見る：<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">伝え方コミュニケーション検定・初級</a><img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BISVF+UD4MQ+4K7E+BX3J6" alt="">
 
 学習内容と受験方法を確認して、自分に合いそうか見てみてください。
 
