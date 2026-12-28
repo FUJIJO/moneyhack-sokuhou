@@ -121,7 +121,7 @@ category: investing
 
 **松井証券の公式サイトで、NISA口座の取扱商品や配当金の受取方法の案内を確認できます。** 口座開設を検討している人は、申し込み前に手数料やサービス内容を公式ページでチェックしておきましょう。
 
-<a href="https://www.matsui.co.jp/" rel="noopener" target="_blank">松井証券</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4AZJGA+CDXOVM+3XCC+686ZM" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">松井証券</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4AZJGA+CDXOVM+3XCC+686ZM" alt="">
 
 ### 変更できない・反映されないときのチェックリスト
 
@@ -195,4 +195,4 @@ NISAの配当金の受取方法について、最後にポイントを整理し�
 
 これから証券口座を開設する人は、**松井証券の公式サイトで、NISA口座の取扱いや配当金の受取方法の初期設定を確認できます。** 口座開設の条件や手数料を比べてから決めたい人は、公式ページをチェックしてみてください。
 
-<a href="https://www.matsui.co.jp/" rel="noopener" target="_blank">松井証券</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4AZJGA+CDXOVM+3XCC+686ZM" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">松井証券</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4AZJGA+CDXOVM+3XCC+686ZM" alt="">

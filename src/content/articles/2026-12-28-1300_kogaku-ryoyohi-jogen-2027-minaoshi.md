@@ -136,7 +136,7 @@ category: saving
 
 医療費の領収書に加えて、副業の収支や各種控除もまとめて確定申告する予定があるパパは、会計ソフトで入力内容を整理しておくと計算ミスを防ぎやすくなります。マネーフォワード クラウド確定申告の公式ページでは、銀行口座やクレジットカードの連携、確定申告書の作成機能、料金プランを確認できます。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 **高額療養費制度のメリット・デメリット**
 
@@ -193,6 +193,6 @@ category: saving
 
 入院や手術の予定があるなら、まずマイナ保険証が使えるかを確認し、難しければ限度額適用認定証を早めに申請しておきましょう。医療費控除や副業の申告もあわせて行う予定なら、マネーフォワード クラウド確定申告の公式ページで、医療費控除を含む申告書作成の流れや対応機能を確認しておくと、年明けの準備がスムーズになります。
 
-<a href="https://biz.moneyforward.com/tax_return/" rel="noopener" target="_blank">マネーフォワード クラウド確定申告</a>
+<a href="https://px.a8.net/svt/ejp?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">マネーフォワード クラウド確定申告</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BISVF+52S3HU+4JGQ+BX3J6" alt="">
 
 ※本記事は2026年12月28日時点の厚生労働省・協会けんぽ・国税庁の公式情報をもとにした一般的な制度解説です。上限額の区分判定や申請方法は加入している健康保険によって異なる場合があるため、最終的にはご加入の保険者にご確認ください。
